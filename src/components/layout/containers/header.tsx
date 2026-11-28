@@ -1,13 +1,13 @@
-import Mode from "../mode/mode";
-import Notifications from "../notifications/notifications";
-import Search from "../search/search";
-import Shortcuts from "../shortcuts/shortcuts";
+// import Mode from "../mode/mode";
+// import Notifications from "../notifications/notifications";
+// import Search from "../search/search";
+// import Shortcuts from "../shortcuts/shortcuts";
 import User from "../user/user";
-import VersionSelect from "../version-select/version-select";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 
-import { Box, Button, Fade, useMediaQuery, useTheme } from "@mui/material";
+// import { Box, Button, Fade, useMediaQuery, useTheme } from "@mui/material";
+import { Box, Button } from "@mui/material";
 
 import { useLayoutContext } from "@/components/layout/layout-context";
 import Logo from "@/components/logo/logo";
@@ -19,8 +19,8 @@ import { MenuShowState } from "@/types/types";
 
 export default function Header() {
   const { showLeftInMobile, showLeftMobileButton, leftPrimaryCurrent, leftShowBackdrop } = useLayoutContext();
-  const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
+  // const theme = useTheme();
+  // const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
   const [rightButtonsVisibleMobile, setRightButtonsVisibleMobile] = useState(false);
 
   const handleRightButtonsMobileToggle = () => {
@@ -57,29 +57,21 @@ export default function Header() {
         />
 
         <Box className="flex h-full flex-1 flex-row items-center gap-4 md:gap-6">
-          {/* Logo */}
           <Link to={DEFAULTS.appRoot}>
-            <Logo classNameFull="ms-2 hidden md:block" classNameMobile="ms-2 md:hidden" />
+            <Logo classNameFull="ms-2 hidden md:block w-[70px] h-auto" classNameMobile="ms-2 md:hidden" />
           </Link>
-
-          {/* Version select */}
-          <Fade in={!rightButtonsVisibleMobile || !isMobile}>
-            <Box>
-              <VersionSelect className={cn("sm:flex!", rightButtonsVisibleMobile ? "hidden" : "flex")} />
-            </Box>
-          </Fade>
         </Box>
 
         {/* Right buttons */}
         <Box className="flex flex-row sm:gap-1">
-          <Fade in={rightButtonsVisibleMobile || !isMobile}>
+          {/* <Fade in={rightButtonsVisibleMobile || !isMobile}>
             <Box className={cn("hidden flex-row sm:flex! sm:gap-1", rightButtonsVisibleMobile ? "flex" : "hidden")}>
               <Search />
               <Shortcuts />
               <Notifications />
               <Mode />
             </Box>
-          </Fade>
+          </Fade> */}
 
           {/* The button to turn on and off the mobile version of the right buttons and version select */}
           <Button

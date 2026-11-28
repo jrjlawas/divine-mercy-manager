@@ -16,7 +16,7 @@ const lazyLoad = (path: string) => {
   // Handle different paths based on the route
   let key: string;
   if (path === "/") {
-    key = "./pages/page.tsx";
+    key = "./pages/dm-manager/sign-in/page.tsx";
   } else if (path.startsWith("/auth")) {
     key = `./pages/auth${path.substring(5)}/page.tsx`; // Remove "/auth"
   } else {

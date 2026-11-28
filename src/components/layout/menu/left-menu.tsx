@@ -233,7 +233,7 @@ export default function LeftMenu() {
                     ),
                   )}
               </Box>
-              <Box className={cn("mb-5 flex w-full flex-col gap-0.5")}>
+              {/* <Box className={cn("mb-5 flex w-full flex-col gap-0.5")}>
                 {leftMenuBottomItems
                   .filter((x) => !x.hideInMenu)
                   .map((item) =>
@@ -258,7 +258,7 @@ export default function LeftMenu() {
                       />
                     ),
                   )}
-              </Box>
+              </Box> */}
             </>
           )}
         </Box>
