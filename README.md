@@ -1,1 +1,1 @@
-# divine-mercy-manager
+# gogo-vite-mui-admin
