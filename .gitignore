@@ -27,13 +27,3 @@ dist-ssr
 .env
 .env.*
 !.env.example
-
-
-# Environment variables
-.env
-.env.*
-!.env.example
-
-# Firebase credentials
-serviceAccountKey.json
-*-service-account*.json
