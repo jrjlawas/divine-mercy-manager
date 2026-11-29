@@ -9,9 +9,7 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "prepare": "husky",
-    "pre-commit": "lint-staged",
-    "server:dev": "tsx watch server/server.ts",
-    "server:start": "tsx server/server.ts"
+    "pre-commit": "lint-staged"
   },
   "dependencies": {
     "@emotion/react": "11.14.0",
