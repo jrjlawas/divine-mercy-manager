@@ -24,6 +24,7 @@ import { DEFAULTS } from "@/config";
 import NiCrossSquare from "@/icons/nexture/ni-cross-square";
 import NiEyeClose from "@/icons/nexture/ni-eye-close";
 import NiEyeOpen from "@/icons/nexture/ni-eye-open";
+import { authService } from "@/services/auth.service";
 
 const validationSchema = yup.object({
   username: yup.string().required("The field is required"),
@@ -43,7 +44,7 @@ const InputErrorTooltip = ({ title }: InputErrorProps) => {
           color="error"
           size="small"
           className="group icon-only bg-transparent! outline-0!"
-        ></Button>
+        />
       </Tooltip>
     </Box>
   );
@@ -51,7 +52,11 @@ const InputErrorTooltip = ({ title }: InputErrorProps) => {
 
 export default function Page() {
   const navigate = useNavigate();
+
   const [submitted, setSubmitted] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [loginError, setLoginError] = useState<string | null>(null);
 
   const formik = useFormik({
     initialValues: {
@@ -59,17 +64,39 @@ export default function Page() {
       password: "",
     },
     validationSchema,
-    onSubmit: (values) => {
-      console.log(JSON.stringify(values, null, 2));
-      navigate(DEFAULTS.appRoot);
+
+    onSubmit: async (values) => {
+      try {
+        setLoading(true);
+        setLoginError(null);
+        setSubmitted(false);
+
+        // Authenticate through your backend and Firebase Custom Token
+        const result = await authService.login({
+          username: values.username.trim(),
+          password: values.password,
+        });
+
+        console.log("Authenticated user:", result.user);
+
+        // Redirect after successful authentication
+        navigate(DEFAULTS.appRoot, { replace: true });
+      } catch (error) {
+        console.error("Login failed:", error);
+
+        setLoginError(error instanceof Error ? error.message : "Unable to sign in. Please try again.");
+      } finally {
+        setLoading(false);
+      }
     },
+
     validateOnBlur: false,
     validateOnMount: false,
   });
 
-  const [showPassword, setShowPassword] = useState(false);
-
-  const handleClickShowPassword = () => setShowPassword((show) => !show);
+  const handleClickShowPassword = () => {
+    setShowPassword((show) => !show);
+  };
 
   const handleMouseDownPassword = (event: React.MouseEvent<HTMLButtonElement>) => {
     event.preventDefault();
@@ -93,6 +120,7 @@ export default function Page() {
                 <Typography variant="h1" component="h1" className="mb-2">
                   Sign in
                 </Typography>
+
                 <Typography variant="body1" className="text-text-primary">
                   Access your account quickly and securely to get started.
                 </Typography>
@@ -100,53 +128,71 @@ export default function Page() {
 
               <Box className="flex flex-col gap-5">
                 <Box
-                  component={"form"}
+                  component="form"
                   onSubmit={(event) => {
+                    event.preventDefault();
                     setSubmitted(true);
                     formik.handleSubmit(event);
                   }}
                   className="flex flex-col"
                 >
-                  <FormControl className="outlined" variant="standard" size="small">
-                    <FormLabel component="label" className="flex flex-row">
+                  {/* Authentication error */}
+                  {loginError && (
+                    <Alert severity="error" icon={<NiCrossSquare />} className="neutral bg-background-paper/60! mb-4">
+                      <AlertTitle variant="subtitle2">Authentication Failed</AlertTitle>
+                      {loginError}
+                    </Alert>
+                  )}
+
+                  {/* Username */}
+                  <FormControl className="outlined" variant="standard" size="small" disabled={loading}>
+                    <FormLabel component="label" htmlFor="username" className="flex flex-row">
                       Username
                       {formik.touched.username && formik.errors.username && (
                         <InputErrorTooltip title={formik.errors.username} />
                       )}
                     </FormLabel>
+
                     <Input
                       id="username"
                       name="username"
                       placeholder=""
+                      autoComplete="username"
                       value={formik.values.username}
                       onChange={formik.handleChange}
                       onBlur={formik.handleBlur}
+                      error={formik.touched.username && Boolean(formik.errors.username)}
                     />
                   </FormControl>
 
-                  <FormControl className="outlined" variant="standard" size="small">
-                    <FormLabel component="label" className="flex flex-row">
+                  {/* Password */}
+                  <FormControl className="outlined" variant="standard" size="small" disabled={loading}>
+                    <FormLabel component="label" htmlFor="password" className="flex flex-row">
                       Password
                       {formik.touched.password && formik.errors.password && (
                         <InputErrorTooltip title={formik.errors.password} />
                       )}
                     </FormLabel>
+
                     <Input
                       size="small"
                       id="password"
                       name="password"
                       placeholder=""
-                      autoComplete="off"
+                      autoComplete="current-password"
                       value={formik.values.password}
                       onChange={formik.handleChange}
                       onBlur={formik.handleBlur}
                       type={showPassword ? "text" : "password"}
+                      error={formik.touched.password && Boolean(formik.errors.password)}
                       endAdornment={
                         <InputAdornment position="end">
                           <IconButton
                             onClick={handleClickShowPassword}
                             onMouseDown={handleMouseDownPassword}
                             onMouseUp={handleMouseUpPassword}
+                            disabled={loading}
+                            edge="end"
                           >
                             {showPassword ? (
                               <NiEyeClose size="medium" className="text-text-secondary" />
@@ -159,32 +205,29 @@ export default function Page() {
                     />
                   </FormControl>
 
+                  {/* Form validation errors */}
                   {submitted && !formik.isValid && (
                     <Alert severity="error" icon={<NiCrossSquare />} className="neutral bg-background-paper/60! mb-4">
                       <AlertTitle variant="subtitle2">The following inputs have errors!</AlertTitle>
-                      {Object.entries(formik.errors).map(([key, value]) => {
-                        return (
-                          <Box className="flex flex-row gap-0.5" key={crypto.randomUUID()}>
-                            <Typography variant="body2" className="text-error">
-                              {capitalize(key)}:
-                            </Typography>
-                            <Typography variant="body2" className="text-text-primary">
-                              {value}
-                            </Typography>
-                          </Box>
-                        );
-                      })}
+
+                      {Object.entries(formik.errors).map(([key, value]) => (
+                        <Box className="flex flex-row gap-0.5" key={key}>
+                          <Typography variant="body2" className="text-error">
+                            {capitalize(key)}:
+                          </Typography>
+
+                          <Typography variant="body2" className="text-text-primary">
+                            {value}
+                          </Typography>
+                        </Box>
+                      ))}
                     </Alert>
                   )}
+
+                  {/* Submit button */}
                   <Box className="flex flex-col gap-2">
-                    {/* <Link
-                      to="/auth/password-reset"
-                      className="link-text-secondary link-underline-hover text-center text-sm font-semibold"
-                    >
-                      Scan Your QR
-                    </Link> */}
-                    <Button type="submit" variant="contained" className="mb-4">
-                      Continue
+                    <Button type="submit" variant="contained" className="mb-4" disabled={loading}>
+                      {loading ? "Signing in..." : "Continue"}
                     </Button>
                   </Box>
 
