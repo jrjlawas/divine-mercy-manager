@@ -17,4 +17,12 @@ const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
 export const auth = getAuth(app);
 export const db = getFirestore(app);
 
+// Separate Firebase app for creating accounts without replacing
+// the currently signed-in administrator.
+export function createSecondaryFirebaseApp() {
+  const appName = `user-registration-${Date.now()}-${Math.random()}`;
+
+  return initializeApp(firebaseConfig, appName);
+}
+
 export default app;

@@ -1,10 +1,11 @@
 import React from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
 
+import ProtectedRoute from "@/components/auth/ProtectedRoute";
 import { leftMenuBottomItems, leftMenuItems } from "@/menu-items";
 import AppLayout from "@/pages/app/layout";
 import AuthLayout from "@/pages/auth/layout";
-import Loading from "@/pages/loading.tsx";
+import Loading from "@/pages/loading";
 import NotFound from "@/pages/not-found";
 import { MenuItem } from "@/types/types";
 
@@ -13,22 +14,28 @@ const modules = import.meta.glob("./pages/**/page.tsx");
 
 // Lazy load page components
 const lazyLoad = (path: string) => {
-  // Handle different paths based on the route
   let key: string;
+
   if (path === "/") {
     key = "./pages/dm-manager/sign-in/page.tsx";
   } else if (path.startsWith("/auth")) {
-    key = `./pages/auth${path.substring(5)}/page.tsx`; // Remove "/auth"
+    key = `./pages/auth${path.substring(5)}/page.tsx`;
   } else {
     key = `./pages/app${path}/page.tsx`;
   }
 
   const importer = modules[key];
 
-  // If file not found fallback to 404
-  if (!importer) return <Navigate to="/404" replace />;
+  // If page does not exist, redirect to 404
+  if (!importer) {
+    return <Navigate to="/404" replace />;
+  }
 
-  const Component = React.lazy(importer as () => Promise<{ default: React.ComponentType<any> }>);
+  const Component = React.lazy(
+    importer as () => Promise<{
+      default: React.ComponentType<any>;
+    }>,
+  );
 
   return (
     <React.Suspense fallback={<Loading />}>
@@ -59,7 +66,7 @@ const generateRoutesFromMenuItems = (menuItems: MenuItem[]): React.ReactElement[
   });
 };
 
-// Generate auth routes
+// Generate authentication routes
 const generateAuthRoutes = (): React.ReactElement[] => {
   return [
     <Route key="sign-in" path="sign-in" element={lazyLoad("/auth/sign-in")} />,
@@ -74,7 +81,7 @@ const generateAuthRoutes = (): React.ReactElement[] => {
   ];
 };
 
-// Generate routes from both menu arrays
+// Generate routes from menu items
 const mainRoutes = generateRoutesFromMenuItems(leftMenuItems);
 const bottomRoutes = generateRoutesFromMenuItems(leftMenuBottomItems);
 const authRoutes = generateAuthRoutes();
@@ -83,15 +90,18 @@ const authRoutes = generateAuthRoutes();
 const AppRoutes = () => {
   return (
     <Routes>
-      {/* Landing page route */}
+      {/* Landing page */}
       <Route path="/" element={lazyLoad("/")} />
-      {/* App routes with AppLayout */}
-      <Route element={<AppLayout />}>
-        {/* Routes generated from menu items */}
-        {mainRoutes}
-        {bottomRoutes}
+
+      {/* Protected application routes */}
+      <Route element={<ProtectedRoute />}>
+        <Route element={<AppLayout />}>
+          {mainRoutes}
+          {bottomRoutes}
+        </Route>
       </Route>
-      {/* Auth routes with AuthLayout */}
+
+      {/* Public authentication routes */}
       <Route path="/auth" element={<AuthLayout />}>
         <Route index element={<Navigate to="/auth/sign-in" replace />} />
         {authRoutes}
@@ -99,6 +109,8 @@ const AppRoutes = () => {
 
       {/* 404 route */}
       <Route path="/404" element={<NotFound />} />
+
+      {/* Unknown routes */}
       <Route path="*" element={<Navigate to="/404" replace />} />
     </Routes>
   );

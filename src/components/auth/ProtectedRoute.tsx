@@ -30,7 +30,7 @@ export default function ProtectedRoute() {
 
   // Redirect unauthenticated users to the login page.
   if (!user) {
-    return <Navigate to="/auth/login" replace />;
+    return <Navigate to="/" replace />;
   }
 
   // Allow authenticated users to access protected routes.

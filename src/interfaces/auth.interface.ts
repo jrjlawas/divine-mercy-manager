@@ -15,3 +15,10 @@ export interface AuthUser {
 export interface LoginResponse {
   user: AuthUser;
 }
+
+export interface RegisterCredentials {
+  firstname: string;
+  lastname: string;
+  username: string;
+  password: string;
+}
