@@ -31,16 +31,20 @@ export default function DashboardAnalyticsStats() {
             </Card>
           </Grid>
           <Grid size={{ xs: 6, sm: 3 }}>
-            <Card component={Link} to="#" className="flex flex-col p-1 transition-transform hover:scale-[1.02]">
+            <Card
+              component={Link}
+              to="/dm-manager/parishioner/idAppointments"
+              className="flex flex-col p-1 transition-transform hover:scale-[1.02]"
+            >
               <Box className="bg-secondary-light/10 flex h-28 w-full flex-none items-center justify-center rounded-2xl">
                 <NiCells className="text-secondary" size={"large"} />
               </Box>
               <CardContent>
                 <Typography variant="body1" className="text-text-secondary text-center leading-5 transition-colors">
-                  Products
+                  ID Appointments
                 </Typography>
                 <Typography variant="h5" className="text-leading-5 text-center">
-                  264
+                  20
                 </Typography>
               </CardContent>
             </Card>
@@ -52,7 +56,7 @@ export default function DashboardAnalyticsStats() {
               </Box>
               <CardContent>
                 <Typography variant="body1" className="text-text-secondary text-center leading-5 transition-colors">
-                  Categories
+                  Weekly Donations
                 </Typography>
                 <Typography variant="h5" className="text-leading-5 text-center">
                   42

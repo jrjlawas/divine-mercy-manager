@@ -78,6 +78,7 @@ const generateAuthRoutes = (): React.ReactElement[] => {
     <Route key="set-verification" path="set-verification" element={lazyLoad("/auth/set-verification")} />,
     <Route key="terms-and-conditions" path="terms-and-conditions" element={lazyLoad("/auth/terms-and-conditions")} />,
     <Route key="privacy-policy" path="privacy-policy" element={lazyLoad("/auth/privacy-policy")} />,
+    <Route key="appointment" path="appointment" element={lazyLoad("/auth/appointment")} />,
   ];
 };
 

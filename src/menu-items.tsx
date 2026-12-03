@@ -37,18 +37,20 @@ export const leftMenuItems: MenuItem[] = [
     label: "Church Management",
     description: "menu-church-management-description",
     color: "text-primary",
+    href: "/dm-manager/parishioner",
     children: [
       {
         id: "parishioners",
         icon: "NiUser",
         label: "Parishioners",
         description: "menu-parishioners-description",
+        href: "/dm-manager/parishioner",
         children: [
           {
             id: "id-appointment",
             icon: "NiCalendar",
             label: "ID Appointment",
-            href: "/dm-manager/user/id-appointment",
+            href: "/dm-manager/parishioner/idAppointments",
             description: "menu-id-appointment-description",
           },
         ],
