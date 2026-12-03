@@ -2,7 +2,7 @@ import { ModeVariant, ThemeVariant } from "@/constants";
 import { ContentType, MenuType } from "@/types/types";
 
 export const DEFAULTS = {
-  appRoot: "/dashboards/default",
+  appRoot: "/dm-manager/home/dashboard",
   locale: "en",
   themeColor: "theme-purple" as ThemeVariant,
   themeMode: "system" as ModeVariant,

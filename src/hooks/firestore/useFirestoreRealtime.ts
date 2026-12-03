@@ -30,7 +30,7 @@ export function useFirestoreRealtime<T extends object>(
 
   const subscriptionKey = useMemo(
     () => `${collectionName}-${enabled ? "enabled" : "disabled"}`,
-    [collectionName, enabled, stableConstraints],
+    [collectionName, enabled],
   );
 
   useEffect(() => {
@@ -48,6 +48,7 @@ export function useFirestoreRealtime<T extends object>(
 
         setData(result);
         setError(null);
+
         setSubscriptionState({
           key: subscriptionKey,
           loading: false,
@@ -56,11 +57,21 @@ export function useFirestoreRealtime<T extends object>(
 
       stableConstraints,
 
-      (err) => {
+      (err: Error & { code?: string }) => {
         if (!active) return;
 
-        console.error(err);
-        setError("Firestore real-time connection failed.");
+        console.error("Firestore realtime subscription failed:", {
+          code: err.code,
+          message: err.message,
+          error: err,
+          collection: collectionName,
+        });
+
+        setError(
+          err.code
+            ? `Firestore error (${err.code}): ${err.message}`
+            : err.message || "Firestore real-time connection failed.",
+        );
 
         setSubscriptionState({
           key: subscriptionKey,
@@ -78,8 +89,8 @@ export function useFirestoreRealtime<T extends object>(
   const loading = enabled ? subscriptionState.key !== subscriptionKey || subscriptionState.loading : false;
 
   return {
-    data,
+    data: enabled ? data : [],
     loading,
-    error,
+    error: enabled ? error : null,
   };
 }

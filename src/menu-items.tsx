@@ -5,67 +5,87 @@
 import { MenuItem } from "@/types/types";
 
 export const leftMenuItems: MenuItem[] = [
+  // Home
   {
     id: "dashboards",
-    icon: "NiHome",
+    icon: "NiScreen",
     label: "Home",
     description: "menu-dashboards-description",
     color: "text-primary",
-    href: "/dashboards",
+    href: "/dm-manager/home",
     children: [
       {
         id: "default",
         icon: "NiChartPie",
         label: "Dashboard",
-        href: "/dashboards/default",
+        href: "/dm-manager/home/dashboard",
+        description: "menu-default-description",
+      },
+      {
+        id: "activity",
+        icon: "NiChartPie",
+        label: "Activity",
+        href: "/dm-manager/home/activity",
         description: "menu-default-description",
       },
     ],
   },
+  // Church Management
+  {
+    id: "church-management",
+    icon: "NiScreen",
+    label: "Church Management",
+    description: "menu-church-management-description",
+    color: "text-primary",
+    children: [
+      {
+        id: "parishioners",
+        icon: "NiUser",
+        label: "Parishioners",
+        description: "menu-parishioners-description",
+        children: [
+          {
+            id: "id-appointment",
+            icon: "NiCalendar",
+            label: "ID Appointment",
+            href: "/dm-manager/user/id-appointment",
+            description: "menu-id-appointment-description",
+          },
+        ],
+      },
+    ],
+  },
+  // Existing dashboards menu
   {
     id: "pages",
     icon: "NiScreen",
-    label: "Administrative",
+    label: "Administration",
     description: "menu-pages-description",
     color: "text-primary",
-    href: "/pages",
+    href: "/dm-manager/administration",
     children: [
       {
         id: "support",
         icon: "NiUser",
         label: "User Management",
-        href: "/pages/support",
+        href: "/dm-manager/administration",
         description: "menu-support-description",
         children: [
           {
             id: "add-user",
             label: "Register",
-            href: "/dm-manager/user/add-user",
+            href: "/dm-manager/administration/userManagement/user/add-user",
             description: "menu-add-issue-description",
             listIcon: "NiPlusSquare",
           },
 
-          // {
-          //   id: "support-overview",
-          //   label: "menu-overview",
-          //   href: "/pages/support/overview",
-          //   description: "menu-overview-description",
-          //   listIcon: "NiQuestionHexagon",
-          // },
-          // {
-          //   id: "issues",
-          //   label: "menu-issues",
-          //   href: "/pages/support/issues",
-          //   description: "menu-issues-description",
-          //   listIcon: "NiExclamationSquare",
-          // },
-          // {
-          //   id: "issue-detail",
-          //   label: "menu-issue-detail",
-          //   href: "/pages/support/issue-detail",
-          //   description: "menu-issue-detail-description",
-          //   listIcon: "NiExclamationHexagon",
-          // },
+          {
+            id: "users",
+            label: "Users",
+            href: "/dm-manager/administration/userManagement/user/list-user",
+            description: "menu-issues-description",
+            listIcon: "NiExclamationSquare",
+          },
         ],
       },
     ],

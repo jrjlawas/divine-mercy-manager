@@ -6,7 +6,7 @@ export interface User extends FirestoreDocument {
   username: string;
   password: string;
   role: string;
-  status: "ACTIVE" | "INACTIVE";
+  status: "active" | "inactive";
 }
 
 export type UserCreate = Omit<User, "id" | "createdAt" | "updatedAt">;
